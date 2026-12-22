@@ -18,7 +18,7 @@ description: Explore some of the dotnet-bot mods creations.
     {% for image in site.data.gallery %}
     {% capture img %}/assets/images/gallery/{{ image.image }}{% endcapture %}
     <figure data-animate-in="up">
-      <img src="{{ img | relative_url }}" alt="{% if image.alt %}{{ image.alt }}{% else %}Modded dotnet bot{% endif %}" />
+      <img src="{{ img | relative_url }}" alt="{% if image.alt %}{{ image.alt }}{% else %}Modded dotnet bot{% endif %}" width="500" height="500"{% if forloop.index > 3 %} loading="lazy"{% endif %} />
     </figure>
     {% endfor %}
 

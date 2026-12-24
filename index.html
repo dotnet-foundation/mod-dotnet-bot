@@ -71,7 +71,7 @@ description: Coding is better with friends, especially when they bring their own
     {% for image in site.data.gallery limit:9 %}
     {% capture img %}/assets/images/gallery/{{ image.image }}{% endcapture %}
     <figure data-animate-in="up">
-      <img src="{{ img | relative_url }}" alt="{% if image.alt %}{{ image.alt }}{% else %}Modded dotnet bot{% endif %}" />
+      <img src="{{ img | relative_url }}" alt="{% if image.alt %}{{ image.alt }}{% else %}Modded dotnet bot{% endif %}" width="500" height="500" loading="lazy" />
     </figure>
     {% endfor %}
 

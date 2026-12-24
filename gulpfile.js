@@ -13,18 +13,16 @@ const cp = require("child_process");
 const rename			= require('gulp-rename');
 const newer				= require('gulp-newer');
 const path 				= require('path');
-const sass 				= require('gulp-sass');
-const autoprefixer 		= require('gulp-autoprefixer');
+const sass 				= require('gulp-sass')(require('sass'));
+const autoprefixer 		= require('gulp-autoprefixer').default;
 const cleanCSS 			= require('gulp-clean-css');
 const concat 			= require('gulp-concat');
 const uglify			= require('gulp-uglify');
-const imagemin			= require('gulp-imagemin');
-const pngquant			= require('imagemin-pngquant');
 const webpack = require("webpack");
 const webpackconfig = require("./webpack.config.js");
 const webpackstream = require("webpack-stream");
 const browsersync = require("browser-sync").create();
-const del = require("del");
+const { deleteAsync } = require("del");
 //const reload = browserSync.reload;
 const $ = gulpLoadPlugins();
 
@@ -61,7 +59,7 @@ function browserSyncReload(done) {
 
 // Clean assets
 function clean() {
-  return del(["./_site/assets/css/"]);
+  return deleteAsync(["./_site/assets/css/"]);
 }
 
 function css() {
@@ -69,7 +67,7 @@ function css() {
   return gulp
     .src([devPath + '/scss/index.scss'])
 	.pipe(rename({ basename: "main" }))
-    .pipe(sass({includePaths: ['node_modules/']}).on('error', sass.logError))
+    .pipe(sass({loadPaths: ['node_modules/']}).on('error', sass.logError))
     .pipe(autoprefixer({ cascade: false }))
 	.pipe(cleanCSS())
     .pipe(gulp.dest("./assets/css/"))

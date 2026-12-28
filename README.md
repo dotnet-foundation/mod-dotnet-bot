@@ -83,7 +83,7 @@ Each `icon` and `file` value must match an existing file exactly, including capi
 
 **The icon appears, but the object doesn't show on the bot**
 - Check that the `file` value matches the main SVG exactly.
-- Check that you grouped the SVG and exported it with "Presentation Attributes" (Step 1).
+- Check that you grouped the SVG. For Illustrator or Inkscape, also check that you exported with "Presentation Attributes."
 
 **The icon is a broken image**
 - Check that the `icon` value matches a file in `objects/<category>/icons/` exactly.

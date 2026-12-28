@@ -28,14 +28,14 @@ Each object is an SVG file, a small icon, and one entry in a YAML file. The site
 
 This is important and easy to mess up, so do this first:
 
-1. In your design tool (Illustrator, Inkscape, Figma, etc.), select all elements in your SVG.
+1. In your design tool, select all elements in your SVG.
 2. Group them together (Ctrl+G / Cmd+G).
-3. Export or save the SVG with these settings:
-   - CSS Properties: set to "Presentation Attributes"
-   - This ensures the styling exports correctly
-4. Save the file with a simple name.
+3. Export or save the SVG. The export settings depend on the tool:
+   - **Illustrator or Inkscape:** set CSS Properties to "Presentation Attributes" in the export options. This ensures the styling exports correctly.
+   - **Figma:** export the SVG using Figma's default export options. Step 4 shows whether it renders correctly, and if it doesn't, the bot preview will show it.
+4. Name the file using the pattern in Step 2: `dotnet-bot-<category>_<name>.svg`.
 
-If you skip this, the SVG might not render correctly in the bot.
+If you skip the grouping step, or the export setting for your tool, the SVG might not render correctly in the bot.
 
 ### Step 2: Add the Files
 
@@ -69,17 +69,17 @@ Each `icon` and `file` value must match an existing file exactly, including capi
 
 ### Step 4: Check the Preview
 
-1. Restart Jekyll: stop it (Ctrl+C) and run `bundle exec jekyll serve` again.
-2. Open `http://127.0.0.1:4000/create-your-bot/`.
+1. Keep `bundle exec jekyll serve` running. It regenerates the site automatically when you save a file.
+2. Refresh `http://127.0.0.1:4000/create-your-bot/` (Ctrl+F5 bypasses the browser cache).
 3. Select your object's category (for example, Antenna). Your object should appear in the row with its icon.
 4. Click the icon. The bot preview should show your object on the bot.
-
+   
 ### Troubleshooting
 
 **The object doesn't appear in its category row**
 - Check that the YAML file name matches the category.
 - Check the YAML indentation. Each entry starts with `- title:` at the left edge.
-- Restart Jekyll after every change.
+- If a change doesn't appear after refreshing, restart Jekyll once.
 
 **The icon appears, but the object doesn't show on the bot**
 - Check that the `file` value matches the main SVG exactly.

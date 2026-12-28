@@ -32,7 +32,7 @@ This is important and easy to mess up, so do this first:
 2. Group them together (Ctrl+G / Cmd+G).
 3. Export or save the SVG. The export settings depend on the tool:
    - **Illustrator or Inkscape:** set CSS Properties to "Presentation Attributes" in the export options. This ensures the styling exports correctly.
-   - **Figma:** export the SVG using Figma's default export options. Step 4 shows whether it renders correctly, and if it doesn't, the bot preview will show it.
+   - **Figma:** export the SVG using Figma's default export options. Step 4 shows whether it renders correctly. If it doesn't, the object may be missing or visibly broken in the bot preview.
 4. Name the file using the pattern in Step 2: `dotnet-bot-<category>_<name>.svg`.
 
 If you skip the grouping step, or the export setting for your tool, the SVG might not render correctly in the bot.

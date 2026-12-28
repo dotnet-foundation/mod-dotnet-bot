@@ -20,7 +20,9 @@ The source code is licensed under [MIT](LICENSE). The dotnet-bot illustrations i
 
 ## Adding New Objects
 
-Before you add objects, understand the structure: each object is an SVG file with metadata. You'll prepare the SVG first, then add it to the repo.
+Each object is an SVG file, a small icon, and one entry in a YAML file. The site builds its menus from that YAML file.
+
+**Categories:** you can add objects to these existing categories: `arms`, `legs`, `eyes`, `eyewear`, `headgear`, `antenna`, and `backgrounds`. A new category also needs changes to `generator.html`, so open an issue before you start one.
 
 ### Step 1: Prepare Your SVG
 
@@ -31,61 +33,61 @@ This is important and easy to mess up, so do this first:
 3. Export or save the SVG with these settings:
    - CSS Properties: set to "Presentation Attributes"
    - This ensures the styling exports correctly
-4. Save the file with a simple name, for example `antenna.svg`.
+4. Save the file with a simple name.
 
 If you skip this, the SVG might not render correctly in the bot.
 
-### Step 2: Add Your SVG Files
+### Step 2: Add the Files
 
-1. Create a folder for your object category if it doesn't exist: `objects > [desired-category]` (for example, `objects > antenna`).
-2. Add your prepared SVG file to this folder.
-3. In the same folder, create an `icons` subfolder.
-4. Add a small icon version of your SVG to `objects > [category] > icons`.
+Use this layout, where `<category>` is the category folder and `<name>` describes your object:
 
-### Step 3: Register Your Object
-
-Create or update the YAML metadata file for your category.
-
-**File location:** `_data > [category].yml` (for example, `_data > antenna.yml`)
-
-**File format:**
-
-```yaml
-- title: "Object Name"
-  icon: "antenna.svg"                # Icon file in objects/[category]/icons/
-  file: "dotnet-bot-antenna_01.svg"  # Main SVG file in objects/[category]/
+```
+objects/<category>/dotnet-bot-<category>_<name>.svg    ← main SVG
+objects/<category>/icons/<icon-name>.svg               ← small icon
 ```
 
-Save the file. Your object is now registered.
+The icon and the main file don't need matching names. Step 3 links them together.
 
-### Step 4: Test Your Changes
+Example from the antenna category:
+
+```
+objects/antenna/dotnet-bot-antenna_go-pro.svg
+objects/antenna/icons/gopro-antenna.svg
+```
+
+### Step 3: Register the Object in YAML
+
+Open `_data/<category>.yml` (for example, `_data/antenna.yml`) and add this block at the end of the file. Replace each value with your own file names:
+
+```yaml
+- title: Your object name
+  icon: your-icon-name.svg
+  file: dotnet-bot-<category>_your-name.svg
+```
+
+Each `icon` and `file` value must match an existing file exactly, including capitalization and the `.svg` extension.
+
+### Step 4: Check the Preview
 
 1. Restart Jekyll: stop it (Ctrl+C) and run `bundle exec jekyll serve` again.
-2. Open `http://127.0.0.1:4000` and find your new object in its category.
-3. Check that the icon shows in the list and the full SVG renders on the detail page.
-
-If the object doesn't appear, see the troubleshooting section below.
+2. Open `http://127.0.0.1:4000/create-your-bot/`.
+3. Select your object's category (for example, Antenna). Your object should appear in the row with its icon.
+4. Click the icon. The bot preview should show your object on the bot.
 
 ### Troubleshooting
 
-**The object doesn't appear on the site**
-- Check that the YAML file name matches your category (for example, `antenna.yml`).
-- Check the YAML syntax: look for missing colons and incorrect indentation.
+**The object doesn't appear in its category row**
+- Check that the YAML file name matches the category.
+- Check the YAML indentation. Each entry starts with `- title:` at the left edge.
 - Restart Jekyll after every change.
-- Check that the file names in your YAML exactly match the actual file names, including capitalization and the `.svg` extension.
 
-**The SVG doesn't render or looks broken**
-- Check that you grouped all elements before exporting.
-- Check that CSS Properties was set to "Presentation Attributes" during export.
-- Check that the SVG is in the `objects > [category]` folder.
-- Open the SVG directly in a browser to confirm it's valid.
+**The icon appears, but the object doesn't show on the bot**
+- Check that the `file` value matches the main SVG exactly.
+- Check that you grouped the SVG and exported it with "Presentation Attributes" (Step 1).
 
-**The icon doesn't show in the list**
-- Check that the icon file exists in `objects > [category] > icons`.
-- Check that the icon filename in the YAML matches the file exactly.
-- The icon should be a smaller version of the main SVG, with a similar design.
+**The icon is a broken image**
+- Check that the `icon` value matches a file in `objects/<category>/icons/` exactly.
 
 **Jekyll won't start**
 - Run `bundle install` first.
-- Make sure the previous Jekyll process has stopped before starting a new one.
-- If you see "port already in use", stop the process using port 4000 and try again.
+- If you see "port already in use", stop the other process using port 4000.
